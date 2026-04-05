@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitație Nuntă - Raluca și Răzvan</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonturi de pe Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: #fff5f5; 
+            margin: 0; 
+            overflow-x: hidden;
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Stiluri pentru fereastra pop-up (Modal) */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(0,0,0,0.4); 
+            backdrop-filter: blur(4px); 
+            z-index: 100; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 1rem; 
+        }
+        .modal.active { display: flex; }
+        
+        /* Fundal decorativ floral */
+        .floral-bg { 
+            position: fixed; 
+            inset: 0; 
+            pointer-events: none; 
+            opacity: 0.3; 
+            z-index: -1; 
+        }
+
+        /* Animație de apariție */
+        .fade-in-card {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Grafică Fundal -->
+    <div class="floral-bg">
+        <svg class="absolute top-0 right-0 w-64 h-64 text-[#f3d1d1]" viewBox="0 0 200 200">
+            <path fill="currentColor" d="M45,-78C58.3,-70.5,69.1,-58.5,76.5,-44.8C83.9,-31.1,87.9,-15.6,86.5,-0.8C85.1,14,78.3,28,69,40.1C59.7,52.2,47.9,62.4,34.4,69.5C20.9,76.6,5.7,80.6,-10.1,79.5C-25.9,78.4,-42.2,72.2,-55.8,61.9C-69.4,51.6,-80.3,37.2,-84.6,21.3C-88.9,5.4,-86.6,-12,-79.1,-27C-71.6,-42,-58.9,-54.6,-44.8,-62C-30.7,-69.4,-15.3,-71.6,0.3,-72.1C15.9,-72.6,31.7,-71.3,45,-78Z" transform="translate(180 20)" />
+        </svg>
+        <svg class="absolute bottom-0 left-0 w-80 h-80 text-[#f3d1d1]" viewBox="0 0 200 200">
+            <path fill="currentColor" d="M38.2,-64.8C50.2,-58.4,61,-49.2,69.3,-37.6C77.6,-26,83.4,-12,82.4,1.7C81.4,15.4,73.5,28.8,64.2,40.4C54.8,52,44,61.9,31.5,67.6C19.1,73.4,5.1,75, -9,73.5C-23,71.9,-37.2,67.2,-49.4,58.8C-61.6,50.4,-71.8,38.3,-77.2,24.5C-82.6,10.7,-83.1,-4.8,-79.2,-19.1C-75.3,-33.4,-67,-46.5,-55.6,-53.2C-44.2,-59.9,-29.7,-60.2,-15.9,-61.1C-2.1,-62,11.7,-63.5,26.2,-71.2C30.4,-73.4,34.2,-72,38.2,-64.8Z" transform="translate(20 180)" />
+        </svg>
+    </div>
+
+    <!-- Container Invitație -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="fade-in-card relative bg-white/80 backdrop-blur-md max-w-xl w-full border-[12px] border-double border-[#f3d1d1] p-8 md:p-12 shadow-[0_20px_50px_rgba(243,209,209,0.5)] rounded-sm text-center">
+            
+            <!-- Nume -->
+            <div class="mb-10">
+                <h2 class="uppercase tracking-[0.3em] text-[#8d7b7b] text-[10px] mb-6 font-semibold">Vă invităm cu drag la nunta noastră</h2>
+                <h1 class="text-5xl md:text-7xl font-light text-[#b08968] mb-4 font-serif italic">Raluca & Răzvan</h1>
+                <div class="w-16 h-[1px] bg-[#d4a373] mx-auto my-6"></div>
+            </div>
+
+            <!-- Data și Ora -->
+            <div class="border-y border-[#f3d1d1] py-6 mb-10 inline-block px-10">
+                <div class="flex items-center justify-center gap-8">
+                    <div class="text-right">
+                        <p class="text-[11px] uppercase tracking-widest text-[#8d7b7b]">Sâmbătă</p>
+                    </div>
+                    <div class="text-4xl font-light text-[#b08968] flex flex-col font-serif">
+                        <span class="text-lg">MAI</span>
+                        <span class="font-bold -mt-1">29</span>
+                        <span class="text-lg">2027</span>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-[11px] uppercase tracking-widest text-[#8d7b7b]">Ora 16:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Interactiv -->
+            <div class="text-[#5d5454] leading-relaxed mb-10 text-lg">
+                <p>
+                    Alături de dragii noștri 
+                    <span onclick="openModal('Părinții Noștri', 'Georgeta și Paul Soroca & Ion Manea', 'Părinții ne împrumută rădăcinile pentru a ne putea întinde aripile spre cer. Vă mulțumim pentru iubirea necondiționată.')" class="text-[#b08968] font-semibold cursor-pointer underline decoration-[#f3d1d1] underline-offset-4 italic">părinți</span>
+                    și îndrumați de 
+                    <span onclick="openModal('Nașii Noștri', 'Mihaela și Alin Călin', 'Nașii sunt singura familie pe care ți-o alegi singur, pentru a-ți fi călăuză și lumină pe drumul vieții împreună.')" class="text-[#b08968] font-semibold cursor-pointer underline decoration-[#f3d1d1] underline-offset-4 italic">nașii</span>
+                    noștri, pornim cu inima plină de speranță pe noul drum al vieții.
+                </p>
+            </div>
+
+            <!-- Locații -->
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="group">
+                    <h4 class="text-[#b08968] font-semibold uppercase text-[10px] tracking-widest mb-3">Cununia Religioasă</h4>
+                    <a href="https://maps.apple.com/?q=Biserica+Madona+Dudu+Craiova" target="_blank" class="text-[#5d5454] hover:text-[#b08968] text-sm italic transition-colors">
+                        Biserica Madona Dudu<br>Ora 16:00<br>
+                        <span class="text-[9px] text-[#d4a373] font-bold mt-2 block">📍 VEZI PE HARTĂ</span>
+                    </a>
+                </div>
+                <div class="group">
+                    <h4 class="text-[#b08968] font-semibold uppercase text-[10px] tracking-widest mb-3">Petrecerea</h4>
+                    <a href="https://maps.apple.com/?q=Voila+Ballroom+Craiova" target="_blank" class="text-[#5d5454] hover:text-[#b08968] text-sm italic transition-colors">
+                        Restaurant Voila Ballroom<br>Ora 19:00<br>
+                        <span class="text-[9px] text-[#d4a373] font-bold mt-2 block">📍 VEZI PE HARTĂ</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Buton Confirmare -->
+            <div class="mb-12">
+                <button onclick="openModal('Confirmare Prezență', 'Vă rugăm să ne fiți alături!', 'Confirmări până la data de 10 mai 2027 la numărul: 0787774605')" class="bg-[#f3d1d1] text-[#5d5454] px-10 py-4 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-[#e9c4c4] transition-all shadow-sm active:scale-95">
+                    Confirmă Prezența
+                </button>
+            </div>
+
+            <!-- Verset -->
+            <div class="pt-6 border-t border-[#f3d1d1]/40">
+                <p class="text-[#8d7b7b] italic text-sm px-4 leading-relaxed mb-2">„Aşa că nu mai sunt doi, ci un singur trup. Deci, ce a împreunat Dumnezeu, omul să nu despartă.”</p>
+                <p class="text-[#b08968] text-[10px] font-bold tracking-[0.3em] uppercase">Matei 19:6</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fereastra Pop-up (Modal) -->
+    <div id="modal" class="modal" onclick="if(event.target == this) closeModal()">
+        <div class="bg-[#fff9f9] border-2 border-[#f3d1d1] rounded-2xl p-8 max-w-sm w-full shadow-2xl text-center relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-3 right-5 text-[#d4a373] text-3xl font-light hover:text-[#b08968]">&times;</button>
+            <h3 id="modal-title" class="text-2xl font-serif text-[#b08968] mb-4 border-b border-[#f3d1d1] pb-2 italic"></h3>
+            <p id="modal-content" class="text-xl text-[#5d5454] font-medium mb-4 italic"></p>
+            <p id="modal-quote" class="text-sm text-[#8d7b7b] italic leading-relaxed"></p>
+            <button onclick="closeModal()" class="mt-8 px-8 py-2 bg-[#f3d1d1] text-[#5d5454] rounded-full text-[10px] font-bold uppercase tracking-widest">Închide</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title, content, quote) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-content').innerText = content;
+            document.getElementById('modal-quote').innerText = quote;
+            document.getElementById('modal').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
